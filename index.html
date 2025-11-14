@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coco Events - Vos Vacances Légendaires à Malte</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            overflow-x: hidden;
+            background: #0a0a0a;
+        }
+
+        /* Variables de couleurs */
+        :root {
+            --primary-magenta: #D64A9D;
+            --primary-rose: #D946A6;
+            --secondary-violet: #8B5FC7;
+            --tertiary-violet: #5E3A8C;
+            --dark: #0a0a0a;
+            --text-color: #ddd;
+        }
+
+        /* Navigation */
+        nav {
+            background: #000000;
+            padding: 0.3rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 0 15px rgba(212, 74, 157, 0.15);
+            border-bottom: 1px solid rgba(212, 74, 157, 0.15);
+        }
+
+        nav {
+            background: #000000;
+            padding: 0.3rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 0 15px rgba(212, 74, 157, 0.15);
+            border-bottom: 1px solid rgba(212, 74, 157, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            height: 70px;
+        }
+
+        nav .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 60px;
+            padding: 0;
+            background: transparent;
+            z-index: 10;
+            margin: 0;
+        }
+
+        nav .logo img {
+            max-height: 60px;
+            max-width: 200px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            filter: brightness(1.2) contrast(1.1);
+            background: #000000;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        nav .slogan {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #D64A9D 0%, #D946A6 50%, #8B5FC7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            z-index: 5;
+        }
+
+        nav ul {
+            list-style: none;
+            display: none;
+            flex-direction: column;
+            gap: 0;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            left: 0;
+            background: linear-gradient(135deg, #000000 0%, #15152b 100%);
+            padding: 1rem 0;
+            z-index: 999;
+            border-top: 1px solid rgba(212, 74, 157, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        nav ul.active {
+            display: flex;
+            visibility: visible;
+            opacity: 1;
+        }
+
+        nav ul li {
+            padding: 1rem 2rem;
+            border-bottom: 1px solid rgba(212, 74, 157, 0.1);
+        }
+
+        nav ul li:last-child {
+            border-bottom: none;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            text-shadow: 0 0 5px rgba(212, 74, 157, 0.3);
+            font-size: 0.9rem;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-magenta), var(--secondary-violet));
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-magenta);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Hero - Images de fond responsive */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.7) 0%, rgba(26, 15, 46, 0.7) 50%, rgba(13, 5, 32, 0.7) 100%),
+                        url('https://i.imgur.com/2uKA7Sm.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                background-attachment: scroll;
+                background-size: cover;
+            }
+
+            .highlights {
+                background-attachment: scroll;
+                background-size: cover;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav .slogan {
+                font-size: 1rem;
+                letter-spacing: 1px;
+            }
+        }
+
+        nav .logo {
+            font-weight: bold;
+            margin-right: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 60px;
+            padding: 0;
+            background: transparent;
+        }
+
+        nav .logo img {
+            max-height: 60px;
+            max-width: 200px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            filter: brightness(1.2) contrast(1.1);
+            background: #000000;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.7) 0%, rgba(26, 15, 46, 0.7) 50%, rgba(13, 5, 32, 0.7) 100%),
+                        url('https://i.imgur.com/2uKA7Sm.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--primary-magenta) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.12;
+            top: -150px;
+            left: -150px;
+            animation: float 6s ease-in-out infinite;
+            filter: blur(40px);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--secondary-violet) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.12;
+            bottom: -100px;
+            right: -100px;
+            animation: float 8s ease-in-out infinite reverse;
+            filter: blur(40px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #D64A9D 0%, var(--primary-rose) 25%, var(--secondary-violet) 60%, var(--tertiary-violet) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-magenta) 0%, var(--secondary-violet) 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 0 15px rgba(212, 74, 157, 0.3);
+            margin: 0.5rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px rgba(212, 74, 157, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid var(--primary-magenta);
+            color: white;
+            box-shadow: 0 0 10px rgba(212, 74, 157, 0.2);
+        }
+
+        .cta-button.secondary:hover {
+            background: rgba(212, 74, 157, 0.08);
+            box-shadow: 0 0 20px rgba(212, 74, 157, 0.4);
+        }
+
+        /* Section générique */
+        section {
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-magenta) 0%, var(--secondary-violet) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a0f2e 50%, #0d0520 100%);
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            text-align: justify;
+        }
+
+        .content-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Highlights/Caractéristiques */
+        .highlights {
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.8) 0%, rgba(26, 15, 46, 0.8) 50%, rgba(13, 5, 32, 0.8) 100%), url('https://i.imgur.com/ylKwaVd.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        @media (max-width: 768px) {
+            .highlights {
+                background-attachment: scroll;
+                background-size: cover;
+                background-position: center;
+            }
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 1.5rem auto;
+        }
+
+        .highlight-card {
+            background: linear-gradient(135deg, rgba(30, 30, 60, 0.8) 0%, rgba(50, 20, 80, 0.8) 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 12px rgba(212, 74, 157, 0.1);
+            border: 1px solid rgba(212, 74, 157, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(212, 74, 157, 0.2);
+        }
+
+        .highlight-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-card h3 {
+            background: linear-gradient(135deg, var(--primary-magenta) 0%, var(--secondary-violet) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .highlight-card p {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* Événements Gallery */
+        .events {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a0f2e 50%, #0d0520 100%);
+        }
+
+        .events-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 1.5rem auto;
+        }
+
+        .event-item {
+            position: relative;
+            height: 0;
+            padding-bottom: 56.25%;
+            border-radius: 15px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-magenta) 0%, var(--secondary-violet) 100%);
+            box-shadow: 0 0 15px rgba(212, 74, 157, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .event-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px rgba(212, 74, 157, 0.3);
+        }
+
+        .event-item iframe,
+        .event-item video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .event-item h3 {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 2rem 1rem 1rem;
+            color: white;
+            font-size: 1.3rem;
+            z-index: 10;
+        }
+
+        /* Forfaits section */
+        .packages {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0f2e 50%, #0d0520 100%);
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 1.5rem auto;
+        }
+
+        .package-card {
+            background: linear-gradient(135deg, rgba(30, 30, 60, 0.8) 0%, rgba(50, 20, 80, 0.8) 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(212, 74, 157, 0.1);
+            border: 1px solid rgba(212, 74, 157, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px rgba(212, 74, 157, 0.2);
+        }
+
+        .package-card h3 {
+            background: linear-gradient(135deg, var(--primary-magenta) 0%, var(--secondary-violet) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .package-card ul {
+            list-style: none;
+            color: #aaa;
+            font-size: 0.95rem;
+            margin: 1rem 0;
+        }
+
+        .package-card li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(212, 74, 157, 0.1);
+        }
+
+        /* Timeline / Histoire */
+        .history {
+            background: linear-gradient(135deg, #0f0f23 0%, #1a0f2e 50%, #0d0520 100%);
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: 1.5rem auto;
+            position: relative;
+        }
+
+        .timeline-item {
+            background: linear-gradient(135deg, rgba(30, 30, 60, 0.8) 0%, rgba(50, 20, 80, 0.8) 100%);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-magenta);
+            box-shadow: 0 0 12px rgba(212, 74, 157, 0.1);
+            border: 1px solid rgba(212, 74, 157, 0.15);
+            transition: all 0.3s ease;
+            display: grid;
+            grid-template-columns: 1fr 250px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 0 20px rgba(212, 74, 157, 0.2);
+            border-left-color: var(--secondary-violet);
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-image-placeholder {
+            width: 250px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(212, 74, 157, 0.2) 0%, rgba(139, 95, 199, 0.2) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            border: none;
+            color: rgba(212, 74, 157, 0.5);
+            text-align: center;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .timeline-image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .timeline-item h3 {
+            background: linear-gradient(135deg, var(--primary-magenta) 0%, var(--secondary-violet) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .timeline-date {
+            color: var(--primary-magenta);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Candidature Section */
+        .recruitment {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0f2e 50%, #0d0520 100%);
+        }
+
+        .recruitment-content {
+            max-width: 1000px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .recruitment-text {
+            color: var(--text-color);
+            line-height: 1.8;
+        }
+
+        .recruitment-text h3 {
+            background: linear-gradient(135deg, var(--primary-magenta) 0%, var(--secondary-violet) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .recruitment-text p {
+            margin-bottom: 1rem;
+            color: #aaa;
+        }
+
+        .form-container {
+            background: linear-gradient(135deg, rgba(30, 30, 60, 0.8) 0%, rgba(50, 20, 80, 0.8) 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(212, 74, 157, 0.1);
+            border: 1px solid rgba(212, 74, 157, 0.15);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: white;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 74, 157, 0.3);
+            border-radius: 8px;
+            color: white;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-magenta);
+            box-shadow: 0 0 10px rgba(212, 74, 157, 0.2);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-label {
+            display: block;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, var(--primary-magenta) 0%, var(--secondary-violet) 100%);
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .file-label:hover {
+            box-shadow: 0 0 15px rgba(212, 74, 157, 0.4);
+        }
+
+        .file-name {
+            display: block;
+            margin-top: 0.5rem;
+            color: #aaa;
+            font-size: 0.85rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-magenta) 0%, var(--secondary-violet) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(212, 74, 157, 0.3);
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 0 25px rgba(212, 74, 157, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Partenaires */
+        .partners {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0f2e 100%);
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 2rem auto;
+            align-items: center;
+        }
+
+        .partner-logo {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(30, 30, 60, 0.8) 0%, rgba(50, 20, 80, 0.8) 100%);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 12px rgba(212, 74, 157, 0.1);
+            border: 1px solid rgba(212, 74, 157, 0.15);
+            text-align: center;
+            color: white;
+        }
+
+        .partner-logo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(212, 74, 157, 0.2);
+            background: linear-gradient(135deg, var(--primary-magenta) 0%, var(--secondary-violet) 100%);
+        }
+
+        /* Coco Family Section */
+        .coco-family {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0f2e 50%, #0d0520 100%);
+            padding: 2.5rem 2rem;
+        }
+
+        .coco-family-content {
+            max-width: 900px;
+            margin: 1.5rem auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .coco-family-image {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(212, 74, 157, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .coco-family-image:hover {
+            box-shadow: 0 0 50px rgba(212, 74, 157, 0.3);
+            transform: scale(1.02);
+        }
+
+        .coco-family-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 20px;
+        }
+
+        /* Responsive Coco Family */
+        @media (max-width: 768px) {
+            .coco-family-image {
+                max-width: 100%;
+            }
+        }
+        footer {
+            background: linear-gradient(135deg, #0a0a0a 0%, #15152b 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(212, 74, 157, 0.15);
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            background: linear-gradient(135deg, var(--primary-magenta) 0%, var(--secondary-violet) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: #aaa;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(212, 74, 157, 0.1);
+            border: 1px solid rgba(212, 74, 157, 0.3);
+        }
+
+        .social-links a svg {
+            width: 24px;
+            height: 24px;
+            color: #D64A9D;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2);
+            color: var(--primary-magenta);
+            background: rgba(212, 74, 157, 0.2);
+            border-color: var(--primary-magenta);
+        }
+
+        .social-links a:hover svg {
+            color: #D946A6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(212, 74, 157, 0.15);
+            padding-top: 2rem;
+            color: #666;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .scroll-animate.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+            }
+
+            /* Navigation */
+            nav {
+                height: auto;
+                padding: 0.5rem 1rem;
+            }
+
+            nav .logo img {
+                max-height: 50px;
+                max-width: 150px;
+            }
+
+            nav .slogan {
+                font-size: 1.1rem;
+                letter-spacing: 1.5px;
+            }
+
+            .hamburger span {
+                width: 20px;
+                height: 2.5px;
+            }
+
+            /* Hero Section */
+            .hero {
+                min-height: 70vh;
+                background-attachment: scroll;
+            }
+
+            .hero-content {
+                max-width: 90%;
+                padding: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+                display: inline-block;
+                margin: 0.5rem;
+            }
+
+            /* Sections */
+            section {
+                padding: 1.5rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .content-wrapper {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .about p {
+                font-size: 1rem;
+                text-align: left;
+            }
+
+            /* Highlights Grid */
+            .highlights-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin: 1rem 0;
+            }
+
+            .highlight-card {
+                padding: 1.5rem;
+            }
+
+            .highlight-icon {
+                font-size: 2rem;
+            }
+
+            .highlight-card h3 {
+                font-size: 1rem;
+            }
+
+            .highlight-card p {
+                font-size: 0.9rem;
+            }
+
+            /* Events Gallery */
+            .events-gallery {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin: 1rem 0;
+            }
+
+            .event-item {
+                height: 250px;
+            }
+
+            .event-item h3 {
+                font-size: 1.1rem;
+                padding: 1.5rem 1rem 0.5rem;
+            }
+
+            /* Packages */
+            .packages-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin: 1rem 0;
+            }
+
+            .package-card {
+                padding: 1.5rem;
+            }
+
+            .package-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .package-card p {
+                font-size: 0.9rem;
+            }
+
+            .package-card ul {
+                font-size: 0.85rem;
+            }
+
+            /* Timeline */
+            .timeline {
+                margin: 1rem 0;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .timeline-image-placeholder {
+                width: 100%;
+                height: 200px;
+            }
+
+            .timeline-date {
+                font-size: 0.85rem;
+            }
+
+            .timeline-item h3 {
+                font-size: 1.1rem;
+            }
+
+            .timeline-item p {
+                font-size: 0.9rem;
+            }
+
+            /* Recruitment */
+            .recruitment-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin: 1rem 0;
+            }
+
+            .recruitment-text h3 {
+                font-size: 1.1rem;
+            }
+
+            .recruitment-text p {
+                font-size: 0.9rem;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .form-group input,
+            .form-group textarea,
+            .form-group select {
+                padding: 0.6rem;
+                font-size: 0.85rem;
+            }
+
+            .submit-btn {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            /* Partners */
+            .partners-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                max-width: 100%;
+            }
+
+            .partner-logo {
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+
+            /* Coco Family */
+            .coco-family-image {
+                max-width: 100%;
+            }
+
+            /* Footer */
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .footer-section h3 {
+                font-size: 1.1rem;
+            }
+
+            .footer-section p {
+                font-size: 0.85rem;
+            }
+
+            .social-links {
+                gap: 0.5rem;
+            }
+
+            .social-links a {
+                width: 35px;
+                height: 35px;
+            }
+
+            .social-links a svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                font-size: 13px;
+            }
+
+            nav {
+                padding: 0.3rem 0.5rem;
+            }
+
+            nav .logo img {
+                max-height: 45px;
+                max-width: 120px;
+            }
+
+            nav .slogan {
+                font-size: 0.9rem;
+                letter-spacing: 1px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .cta-button {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.8rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .highlight-card {
+                padding: 1rem;
+            }
+
+            .highlight-icon {
+                font-size: 1.8rem;
+            }
+
+            .event-item {
+                height: 200px;
+            }
+
+            .package-card {
+                padding: 1rem;
+            }
+
+            .partners-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo"><img src="https://i.imgur.com/55LGC5Y.jpeg" alt="Coco Events Logo"></div>
+        <div class="slogan">One Life</div>
+        <ul id="navMenu">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#apropos">À Propos</a></li>
+            <li><a href="#events">Événements</a></li>
+            <li><a href="#history">Histoire</a></li>
+            <li><a href="#recruitment">Postuler</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <h1>Vibrez avec Coco Events</h1>
+            <p>Vos vacances légendaires commencent ici</p>
+            <div>
+                <a href="https://www.instagram.com/cocoevents.malte/" target="_blank" rel="noopener noreferrer" class="cta-button" style="display: inline-flex; align-items: center; gap: 0.5rem;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.322a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/>
+                    </svg>
+                    Rejoins-nous sur Instagram
+                </a>
+                <a href="#contact" class="cta-button secondary">En savoir plus</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- À Propos -->
+    <section class="about" id="apropos">
+        <div class="content-wrapper">
+            <h2 class="section-title">Notre Histoire</h2>
+            <p>Coco Events est née de l'histoire de jeunes Français venus conquérir Malte il y a 5 ans. Ce qui a commencé comme une soif d'apprentissage linguistique s'est transformé en passion brûlante pour créer des expériences inoubliables. Aujourd'hui, nous ne sommes pas juste des organisateurs de soirées - nous sommes les architectes de vos vacances légendaires.</p>
+            
+            <p>Du lever du soleil au coucher, nous transformons chaque moment en aventure mémorable. Jet ski le matin, beach club l'après-midi, soirée d'exception le soir. Nous croyons que vos vacances à Malte doivent être ÉPIQUES - et nous sommes là pour les rendre légendaires.</p>
+        </div>
+    </section>
+
+    <!-- Highlights/Caractéristiques -->
+    <section class="highlights" id="highlights">
+        <h2 class="section-title">Nos Caractéristiques</h2>
+        <div class="highlights-grid">
+            <div class="highlight-card scroll-animate">
+                <div class="highlight-icon">🎯</div>
+                <h3>Organisation Impeccable</h3>
+                <p>Chaque détail est pensé et exécuté avec précision pour votre satisfaction totale.</p>
+            </div>
+
+            <div class="highlight-card scroll-animate">
+                <div class="highlight-icon">🎤</div>
+                <h3>Artistes Internationaux</h3>
+                <p>Accès aux plus grands noms de la musique et de l'entertainment mondiaux.</p>
+            </div>
+
+            <div class="highlight-card scroll-animate">
+                <div class="highlight-icon">✨</div>
+                <h3>Expériences Uniques</h3>
+                <p>Des moments inoubliables conçus spécialement pour créer des souvenirs éternels.</p>
+            </div>
+
+            <div class="highlight-card scroll-animate">
+                <div class="highlight-icon">🌟</div>
+                <h3>Service VIP</h3>
+                <p>Accueil exclusif et traitement premium pour tous nos participants.</p>
+            </div>
+
+            <div class="highlight-card scroll-animate">
+                <div class="highlight-icon">🌊</div>
+                <h3>Lieux Exceptionnels</h3>
+                <p>Les plus beaux spots de Malte pour des événements de prestige.</p>
+            </div>
+
+            <div class="highlight-card scroll-animate">
+                <div class="highlight-icon">💫</div>
+                <h3>Ambiance Magique</h3>
+                <p>Une atmosphère électrisante où chaque moment scintille de passion.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Événements Gallery -->
+    <section class="events" id="events">
+        <h2 class="section-title">Nos Événements</h2>
+        <div class="events-gallery">
+            <div class="event-item scroll-animate">
+                <video width="100%" height="100%" autoplay muted loop playsinline>
+                    <source src="https://coco-events-videos.b-cdn.net/_yKupucc.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la vidéo HTML5
+                </video>
+                <h3>Festival Moments</h3>
+            </div>
+
+            <div class="event-item scroll-animate">
+                <video width="100%" height="100%" autoplay muted loop playsinline>
+                    <source src="https://coco-events-videos.b-cdn.net/KEBLACK.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la vidéo HTML5
+                </video>
+                <h3>Keblack</h3>
+            </div>
+
+            <div class="event-item scroll-animate">
+                <video width="100%" height="100%" autoplay muted loop playsinline>
+                    <source src="https://coco-events-videos.b-cdn.net/NAZA%20X%20GRADUR.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la vidéo HTML5
+                </video>
+                <h3>Naza x Gradur</h3>
+            </div>
+
+            <div class="event-item scroll-animate">
+                <video width="100%" height="100%" autoplay muted loop playsinline>
+                    <source src="https://coco-events-videos.b-cdn.net/TAYC.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la vidéo HTML5
+                </video>
+                <h3>Tayc</h3>
+            </div>
+
+            <div class="event-item scroll-animate">
+                <video width="100%" height="100%" autoplay muted loop playsinline>
+                    <source src="https://coco-events-videos.b-cdn.net/WERENOI.mp4" type="video/mp4">
+                    Votre navigateur ne supporte pas la vidéo HTML5
+                </video>
+                <h3>Werenoi</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forfaits -->
+    <section class="packages" id="packages">
+        <h2 class="section-title">Nos Forfaits & Hôtels</h2>
+        <div class="packages-grid">
+            <div class="package-card scroll-animate">
+                <h3>Weekend Découverte</h3>
+                <p style="color: #aaa; margin: 1rem 0;">Le package parfait pour découvrir Malte</p>
+                <ul>
+                    <li>✓ Accès à 2 événements</li>
+                    <li>✓ Nuit en hôtel 4 étoiles</li>
+                    <li>✓ Petit-déjeuner inclus</li>
+                    <li>✓ Transferts aéroport</li>
+                    <li>✓ Équipe dédiée 24/7</li>
+                </ul>
+            </div>
+
+            <div class="package-card scroll-animate">
+                <h3 style="color: var(--primary-magenta);">★ Semaine Légendaire ★</h3>
+                <p style="color: #aaa; margin: 1rem 0;">Notre package premium exclusif</p>
+                <ul>
+                    <li>✓ Accès illimité aux événements</li>
+                    <li>✓ 6 nuits en resort 5 étoiles</li>
+                    <li>✓ Tous les repas inclus</li>
+                    <li>✓ Excursions privées</li>
+                    <li>✓ Service concierge VIP</li>
+                </ul>
+            </div>
+
+            <div class="package-card scroll-animate">
+                <h3>Festival Complet</h3>
+                <p style="color: #aaa; margin: 1rem 0;">L'expérience complète The Island Festival</p>
+                <ul>
+                    <li>✓ 3 jours de festival</li>
+                    <li>✓ 2 nuits en hôtel premium</li>
+                    <li>✓ Repas et boissons VIP</li>
+                    <li>✓ Zone VIP réservée</li>
+                    <li>✓ Photo professionelle</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Histoire / Timeline -->
+    <section class="history" id="history">
+        <h2 class="section-title">Événements Passés</h2>
+        <div class="timeline">
+            <div class="timeline-item scroll-animate">
+                <div class="timeline-content">
+                    <div class="timeline-date">Juin - Juillet 2025</div>
+                    <h3>Festival Moments</h3>
+                    <p>Une expérience inoubliable mêlant musique, danse et ambiance festive. Des performances spectaculaires et des moments magiques au cœur de Malte.</p>
+                </div>
+                <div class="timeline-image-placeholder">
+                    <img src="https://i.imgur.com/j8grzru.jpeg" alt="Festival Moments">
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-animate">
+                <div class="timeline-content">
+                    <div class="timeline-date">27 Août 2025</div>
+                    <h3>Showcase Kaaris au Tigullio Club</h3>
+                    <p>Une soirée électrique avec le rappeur français Kaaris. Ambiance de folie, plus de 2000 participants déchaînés et moments inoubliables créant une atmosphère explosive.</p>
+                </div>
+                <div class="timeline-image-placeholder">
+                    <img src="https://i.imgur.com/RXX0rfG.png" alt="Kaaris">
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-animate">
+                <div class="timeline-content">
+                    <div class="timeline-date">6 Juillet 2025</div>
+                    <h3>Naza Live Experience</h3>
+                    <p>Nuit mémorable avec l'artiste hip-hop Naza. Performances exceptionnelles et ambiance inégalée au cœur de Malte, avec des effets pyrotechniques spectaculaires.</p>
+                </div>
+                <div class="timeline-image-placeholder">
+                    <img src="https://i.imgur.com/cU60cv8.png" alt="Naza">
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-animate">
+                <div class="timeline-content">
+                    <div class="timeline-date">7 Septembre 2025</div>
+                    <h3>Gradur Showcase</h3>
+                    <p>Une soirée electro-trap magistrale. La Hive Club a tremblé sous les beats enfiévrés de cet artiste de légende devant une foule en délire.</p>
+                </div>
+                <div class="timeline-image-placeholder">
+                    <img src="https://i.imgur.com/FrH3gXn.png" alt="Gradur">
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-animate">
+                <div class="timeline-content">
+                    <div class="timeline-date">Juin - Août 2025</div>
+                    <h3>Boat Parties Legend</h3>
+                    <p>Soirées nautiques épiques sur les eaux cristallines. DJ de talent, sunset magique et danseurs jusqu'à l'aube. Plus de 500 participants par soirée.</p>
+                </div>
+                <div class="timeline-image-placeholder">
+                    <img src="https://i.imgur.com/HXP822a.png" alt="Boat Parties">
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-animate">
+                <div class="timeline-content">
+                    <div class="timeline-date">Juin - Août 2025</div>
+                    <h3>Pool Party Vibes</h3>
+                    <p>Ambiance tropicale et festive au bord de la piscine. Cocktails premium, DJ sets enfiévrés et l'énergie positive de plus de 1000 vacanciers.</p>
+                </div>
+                <div class="timeline-image-placeholder">
+                    <img src="https://i.imgur.com/huzy5ba.jpeg" alt="Pool Party">
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-animate">
+                <div class="timeline-content">
+                    <div class="timeline-date">13 Juillet 2025</div>
+                    <h3>Tayc Showcase</h3>
+                    <p>Une soirée R&B intense avec le crooner Tayc. Performance vocale captivante et ambiance romantique teintée d'énergie dansante.</p>
+                </div>
+                <div class="timeline-image-placeholder">
+                    <img src="https://i.imgur.com/cXspUu7.png" alt="Tayc">
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-animate">
+                <div class="timeline-content">
+                    <div class="timeline-date">23 Juillet 2025</div>
+                    <h3>Leto Live Performance</h3>
+                    <p>Showcase du rappeur/chanteur Leto. Performances énergiques et échanges avec le public créant une atmosphère authentique et conviviale.</p>
+                </div>
+                <div class="timeline-image-placeholder">
+                    <img src="https://i.imgur.com/4kPYfkx.png" alt="Leto">
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-animate">
+                <div class="timeline-content">
+                    <div class="timeline-date">17 Août 2025</div>
+                    <h3>Lacrim Experience</h3>
+                    <p>Une soirée rap intense avec Lacrim. Son style distinctif et ses lyrics profonds ont captivé une foule passionnée.</p>
+                </div>
+                <div class="timeline-image-placeholder">
+                    <img src="https://i.imgur.com/h5uLaTx.png" alt="Lacrim">
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-animate">
+                <div class="timeline-content">
+                    <div class="timeline-date">20 Juillet 2025</div>
+                    <h3>La Mano Showcase</h3>
+                    <p>Showcase du musicien La Mano. Performances uniques et ambiance artistique créant des moments magiques et mémorables.</p>
+                </div>
+                <div class="timeline-image-placeholder">
+                    <img src="https://i.imgur.com/BNy1QNt.png" alt="La Mano">
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-animate">
+                <div class="timeline-content">
+                    <div class="timeline-date">24 Août 2025</div>
+                    <h3>L2B Live Experience</h3>
+                    <p>Une soirée musicale avec le groupe L2B. Rythmes entraînants et ambiance festive créant une nuit inoubliable.</p>
+                </div>
+                <div class="timeline-image-placeholder">
+                    <img src="https://i.imgur.com/dYBn7CO.png" alt="L2B">
+                </div>
+            </div>
+
+            <div class="timeline-item scroll-animate">
+                <div class="timeline-content">
+                    <div class="timeline-date">20 Août 2025</div>
+                    <h3>Keblack Showcase</h3>
+                    <p>Showcase du rappeur Keblack. Performances intenses et interactions authentiques avec un public en délire.</p>
+                </div>
+                <div class="timeline-image-placeholder">
+                    <img src="https://i.imgur.com/NnYHgO5.png" alt="Keblack">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coco Family Image Section -->
+    <section class="coco-family">
+        <h2 class="section-title">Coco Family</h2>
+        <div class="coco-family-content">
+            <div class="coco-family-image scroll-animate">
+                <img src="https://i.imgur.com/2uKA7Sm.jpeg" alt="Coco Family">
+            </div>
+        </div>
+    </section>
+
+    <!-- Image avant Recruitment -->
+    <section style="background: #0a0a0a; padding: 3rem 2rem; text-align: center;">
+        <img src="https://i.imgur.com/yprt3kJ.jpeg" alt="Coco Family" style="max-width: 100%; height: auto; border-radius: 20px; box-shadow: 0 0 30px rgba(212, 74, 157, 0.2); max-height: 500px; object-fit: cover;">
+    </section>
+
+    <!-- Recruitment Section -->
+    <section class="recruitment" id="recruitment">
+        <h2 class="section-title">Rejoins la Coco Family</h2>
+        <div class="recruitment-content">
+            <div class="recruitment-text scroll-animate">
+                <h3>Nous Recherchons des Talents ! 🌟</h3>
+                <p>Rejoignez l'équipe dynamique de Coco Events à Malte ! Nous cherchons des personnes passionnées, créatives et motivées pour nous aider à créer les meilleures expériences.</p>
+                
+                <h3 style="margin-top: 1.5rem; font-size: 1.1rem;">Postes Disponibles :</h3>
+                <p>🎤 Promoteurs & Community Managers<br>
+                🎉 Animateurs d'événements<br>
+                📱 Social Media Specialists<br>
+                🎯 Coordinateurs logistiques<br>
+                🏆 Managers VIP<br>
+                🎓 Stagiaires (Programme d'alternance)</p>
+
+                <h3 style="margin-top: 1.5rem; font-size: 1.1rem;">Ce que nous recherchons :</h3>
+                <p>✓ Dynamisme et passion<br>
+                ✓ Aisance relationnelle<br>
+                ✓ Maîtrise du français et de l'anglais<br>
+                ✓ Disponibilité estivale ou année<br>
+                ✓ Esprit d'équipe</p>
+
+                <p style="margin-top: 1.5rem; padding: 1rem; background: rgba(212, 74, 157, 0.1); border-left: 3px solid #D64A9D; border-radius: 5px;">
+                    <strong>🎓 Programme Stagiaire :</strong> Nous accueillons des stagiaires toute l'année ! Formation complète et expérience pratique dans l'univers de l'événementiel.
+                </p>
+            </div>
+
+            <div class="form-container scroll-animate">
+                <form name="recruitment" method="POST" enctype="multipart/form-data" netlify>
+                    <div class="form-group">
+                        <label for="name">Nom Complet *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Téléphone *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="position">Poste recherché *</label>
+                        <select id="position" name="position" required>
+                            <option value="">Sélectionner un poste</option>
+                            <option value="promoteur">Promoteur / Community Manager</option>
+                            <option value="animateur">Animateur d'événement</option>
+                            <option value="social">Social Media Specialist</option>
+                            <option value="logistique">Coordinateur logistique</option>
+                            <option value="vip">Manager VIP</option>
+                            <option value="stagiaire">Stagiaire</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message de candidature *</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Votre CV (PDF, DOC, DOCX) *</label>
+                        <div class="file-input-wrapper">
+                            <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+                            <label for="cv" class="file-label">📄 Déposer votre CV</label>
+                            <span class="file-name" id="fileName"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Envoyer ma candidature</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partenaires -->
+    <section class="partners">
+        <h2 class="section-title">Nos Partenaires</h2>
+        <p style="color: #aaa; margin-bottom: 2rem; text-align: center;">Nous travaillons avec les meilleurs pour vous offrir les meilleures expériences</p>
+        <div class="partners-grid">
+            <div class="partner-logo">
+                <strong>⚡ FastTracks Clubs</strong>
+                <p style="color: #999; font-size: 0.9rem; margin-top: 0.5rem;">Partenaire Principal</p>
+            </div>
+            <div class="partner-logo">
+                <strong>🎪 Tigullio Club</strong>
+                <p style="color: #999; font-size: 0.9rem; margin-top: 0.5rem;">Venue Partenaire</p>
+            </div>
+            <div class="partner-logo">
+                <strong>🎵 Hive Club</strong>
+                <p style="color: #999; font-size: 0.9rem; margin-top: 0.5rem;">Venue Partenaire</p>
+            </div>
+            <div class="partner-logo">
+                <strong>🍹 Club H</strong>
+                <p style="color: #999; font-size: 0.9rem; margin-top: 0.5rem;">Venue Partenaire</p>
+            </div>
+            <div class="partner-logo">
+                <strong>🍸 Havana Club</strong>
+                <p style="color: #999; font-size: 0.9rem; margin-top: 0.5rem;">Venue Partenaire</p>
+            </div>
+            <div class="partner-logo">
+                <strong>🚢 Silema Ferries</strong>
+                <p style="color: #999; font-size: 0.9rem; margin-top: 0.5rem;">Partenaire Nautique</p>
+            </div>
+            <div class="partner-logo">
+                <strong>💧 Sips Water</strong>
+                <p style="color: #999; font-size: 0.9rem; margin-top: 0.5rem;">Activités Nautiques</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="about" id="contact">
+        <div class="content-wrapper" style="text-align: center;">
+            <h2 class="section-title">Contactez-nous</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">Des questions ? On est là pour vous ! ✨</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin: 2rem auto; max-width: 600px;">
+                <div style="background: linear-gradient(135deg, rgba(30, 30, 60, 0.8) 0%, rgba(50, 20, 80, 0.8) 100%); padding: 2rem; border-radius: 15px; border: 1px solid rgba(212, 74, 157, 0.15);">
+                    <h3 style="background: linear-gradient(135deg, #D64A9D 0%, #8B5FC7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1rem;">📧 Email</h3>
+                    <p><a href="mailto:cocoevents.mlt@gmail.com" style="color: #D64A9D; text-decoration: none; font-weight: bold;">cocoevents.mlt@gmail.com</a></p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(30, 30, 60, 0.8) 0%, rgba(50, 20, 80, 0.8) 100%); padding: 2rem; border-radius: 15px; border: 1px solid rgba(212, 74, 157, 0.15);">
+                    <h3 style="background: linear-gradient(135deg, #D64A9D 0%, #8B5FC7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1rem;">💬 WhatsApp</h3>
+                    <p><a href="https://wa.me/33769468067" style="color: #D64A9D; text-decoration: none; font-weight: bold;">+33 769 46 80 67</a></p>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #D64A9D 0%, #D946A6 25%, #8B5FC7 60%, #5E3A8C 100%); color: white; padding: 3rem; border-radius: 15px; margin-top: 2rem; box-shadow: 0 0 30px rgba(212, 74, 157, 0.2);">
+                <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Notre Engagement</h3>
+                <p style="font-size: 1.1rem; line-height: 1.8;">Créer des moments légendaires où chaque jour est une nouvelle aventure. Vos vacances à Malte doivent être ÉPIQUES et nous sommes là pour les rendre inoubliables.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🎉 COCO EVENTS</h3>
+                <p>Les créateurs de vos vacances légendaires à Malte. Depuis 2023, nous transformons chaque moment en souvenir inoubliable.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Liens Rapides</h3>
+                <p>
+                    <a href="#accueil" style="color: #aaa; text-decoration: none;">Accueil</a><br>
+                    <a href="#apropos" style="color: #aaa; text-decoration: none;">À Propos</a><br>
+                    <a href="#packages" style="color: #aaa; text-decoration: none;">Forfaits</a><br>
+                    <a href="#recruitment" style="color: #aaa; text-decoration: none;">Rejoins-nous</a>
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>Nous Contacter</h3>
+                <p>📧 cocoevents.mlt@gmail.com</p>
+                <p>💬 <a href="https://wa.me/33769468067" style="color: #D64A9D; text-decoration: none;">+33 769 46 80 67</a></p>
+                <p style="margin-top: 1rem;">
+                    <a href="https://www.instagram.com/cocoevents.malte/" target="_blank" rel="noopener noreferrer" style="color: #D64A9D; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; justify-content: center;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.322a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/>
+                        </svg>
+                        <span>@cocoevents.malte</span>
+                    </a>
+                </p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/cocoevents.malte/" target="_blank" rel="noopener noreferrer" title="Suivez-nous sur Instagram">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.322a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/>
+                        </svg>
+                    </a>
+                    <a href="https://wa.me/33769468067" target="_blank" rel="noopener noreferrer" title="Contactez-nous sur WhatsApp">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 0 0-4.928 1.227l-.36-.187C5.364 6.795 3.913 3.187 3.913 3.187S.16 9.233 0 12.997c-.045 1.21.055 2.419.312 3.6.738 3.464 3.73 6.099 7.394 6.289 1.054.05 2.113-.015 3.144-.213 3.663-.765 6.548-3.732 7.255-7.465.204-1.036.266-2.098.155-3.145-.734-3.397-3.733-5.987-7.26-6.063z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Coco Events. Créé avec passion à Malte. 🌊</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu hamburger
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Fermer le menu quand on clique sur un lien
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // File input handler
+        document.getElementById('cv').addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name;
+            document.getElementById('fileName').textContent = fileName ? '✓ ' + fileName : '';
+        });
+
+        // Form submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const formData = new FormData(form);
+            
+            // Collect form data
+            const data = {
+                name: formData.get('name'),
+                email: formData.get('email'),
+                phone: formData.get('phone'),
+                position: formData.get('position'),
+                message: formData.get('message'),
+                cv: formData.get('cv')?.name || 'Non fourni'
+            };
+
+            // Display success message (in real case, send to server)
+            alert(`✅ Candidature reçue !\n\nNom: ${data.name}\nEmail: ${data.email}\nPoste: ${data.position}\n\nNous vous contacterons très bientôt !`);
+            
+            // Reset form
+            form.reset();
+            document.getElementById('fileName').textContent = '';
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animation delay
+        document.querySelectorAll('.scroll-animate').forEach((el, index) => {
+            el.style.transitionDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
